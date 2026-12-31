@@ -486,8 +486,9 @@ def test_api_strategy_compare_returns_diff_payload(tmp_path):
     comparison = payload["comparison"]
     assert comparison["base"]["name"] == "dual_low"
     assert comparison["target"]["name"] == "low_volatility_quality"
-    assert "daily_k" in comparison["differences"]["data_requirements"]["added"]
-    assert "daily_feature_requirement_changed" in comparison["summary"]["compatibility_notes"]
+    assert "daily_k" in comparison["differences"]["data_requirements"]["shared"]
+    assert "industry_context" in comparison["differences"]["data_requirements"]["added"]
+    assert "daily_feature_requirement_changed" not in comparison["summary"]["compatibility_notes"]
 
 
 def test_api_strategy_compare_errors_are_json(tmp_path):

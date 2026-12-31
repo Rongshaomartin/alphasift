@@ -17,6 +17,7 @@ _DAILY_FILTER_DEFAULTS = {
     "change_60d_min": None,
     "change_60d_max": None,
     "require_ma_bullish": False,
+    "require_price_above_ma5": False,
     "require_price_above_ma20": False,
     "signal_score_min": None,
     "macd_status_whitelist": None,
@@ -99,6 +100,7 @@ def apply_hard_filters(df: pd.DataFrame, filters: HardFilterConfig) -> pd.DataFr
     mask = _filter_min(result, mask, ["change_60d"], filters.change_60d_min)
     mask = _filter_max(result, mask, ["change_60d"], filters.change_60d_max)
     mask = _filter_bool_true(result, mask, "ma_bullish", filters.require_ma_bullish)
+    mask = _filter_bool_true(result, mask, "price_above_ma5", filters.require_price_above_ma5)
     mask = _filter_bool_true(result, mask, "price_above_ma20", filters.require_price_above_ma20)
     mask = _filter_min(result, mask, ["signal_score"], filters.signal_score_min)
     mask = _filter_in(result, mask, "macd_status", filters.macd_status_whitelist)
@@ -182,6 +184,8 @@ def hard_filter_rejection_summary(
 
     if filters.require_ma_bullish:
         record("require_ma_bullish", _filter_bool_true(df, mask, "ma_bullish", True))
+    if filters.require_price_above_ma5:
+        record("require_price_above_ma5", _filter_bool_true(df, mask, "price_above_ma5", True))
     if filters.require_price_above_ma20:
         record("require_price_above_ma20", _filter_bool_true(df, mask, "price_above_ma20", True))
 
@@ -351,6 +355,8 @@ def hard_filter_waterfall(
 
     if filters.require_ma_bullish:
         record("require_ma_bullish", _filter_bool_true(df, mask, "ma_bullish", True), ["ma_bullish"])
+    if filters.require_price_above_ma5:
+        record("require_price_above_ma5", _filter_bool_true(df, mask, "price_above_ma5", True), ["price_above_ma5"])
     if filters.require_price_above_ma20:
         record("require_price_above_ma20", _filter_bool_true(df, mask, "price_above_ma20", True), ["price_above_ma20"])
 

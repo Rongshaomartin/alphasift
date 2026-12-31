@@ -27,6 +27,7 @@ _DAILY_FEATURE_DEFAULTS = {
     "ma20": pd.NA,
     "ma60": pd.NA,
     "ma_bullish": pd.NA,
+    "price_above_ma5": pd.NA,
     "price_above_ma20": pd.NA,
     "macd_status": "",
     "rsi_status": "",
@@ -960,6 +961,7 @@ def compute_daily_features(hist: pd.DataFrame) -> dict[str, object]:
     rsi_status = _classify_rsi(rsi_value)
     ma_bullish = _is_true(last_ma5 is not None and last_ma20 is not None and last_ma60 is not None
                           and last_ma5 >= last_ma20 >= last_ma60)
+    price_above_ma5 = _is_true(last_ma5 is not None and last_close > last_ma5)
     price_above_ma20 = _is_true(last_ma20 is not None and last_close >= last_ma20)
     signal_score = _compute_signal_score(
         change_60d=change_60d,
@@ -976,6 +978,7 @@ def compute_daily_features(hist: pd.DataFrame) -> dict[str, object]:
         "ma20": last_ma20,
         "ma60": last_ma60,
         "ma_bullish": ma_bullish,
+        "price_above_ma5": price_above_ma5,
         "price_above_ma20": price_above_ma20,
         "macd_status": macd_status,
         "rsi_status": rsi_status,

@@ -29,6 +29,7 @@ class HardFilterConfig:
     change_60d_min: float | None = None
     change_60d_max: float | None = None
     require_ma_bullish: bool = False
+    require_price_above_ma5: bool = False
     require_price_above_ma20: bool = False
     signal_score_min: int | None = None
     macd_status_whitelist: list[str] | None = None

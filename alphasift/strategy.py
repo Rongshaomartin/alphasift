@@ -837,6 +837,7 @@ def _required_daily_fields(filters_config: HardFilterConfig) -> list[str]:
     checks = [
         ("change_60d", filters_config.change_60d_min is not None or filters_config.change_60d_max is not None),
         ("ma_bullish", filters_config.require_ma_bullish),
+        ("price_above_ma5", filters_config.require_price_above_ma5),
         ("price_above_ma20", filters_config.require_price_above_ma20),
         ("signal_score", filters_config.signal_score_min is not None),
         ("macd_status", bool(filters_config.macd_status_whitelist)),
@@ -1173,7 +1174,7 @@ _OVERRIDE_NUMERIC_FILTERS = {
     "change_60d_min",
     "change_60d_max",
 }
-_OVERRIDE_BOOL_FILTERS = {"exclude_st", "require_ma_bullish", "require_price_above_ma20"}
+_OVERRIDE_BOOL_FILTERS = {"exclude_st", "require_ma_bullish", "require_price_above_ma5", "require_price_above_ma20"}
 _ALLOWED_OVERRIDE_KEYS = {"hard_filters", "factor_weights", "max_same_bucket", "tech_weight"}
 
 
@@ -1252,7 +1253,7 @@ def strategy_to_yaml(strat: Strategy, *, custom_name: str | None = None) -> str:
     hf_dict = {
         k: v
         for k, v in asdict(strat.screening.hard_filters).items()
-        if v is not None and not (k in {"require_ma_bullish", "require_price_above_ma20"} and v is False)
+        if v is not None and not (k in {"require_ma_bullish", "require_price_above_ma5", "require_price_above_ma20"} and v is False)
     }
     screening_payload: dict[str, Any] = {
         "enabled": bool(strat.screening.enabled),

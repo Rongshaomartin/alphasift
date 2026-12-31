@@ -234,6 +234,7 @@ def compute_matrix_daily_features(
     change60_ok = change60_ok & np.isfinite(change_60d_raw)
 
     ma_bullish = ma5_ok & ma20_ok & ma60_ok & (ma5_vals >= ma20_vals) & (ma20_vals >= ma60_vals)
+    price_above_ma5 = ma5_ok & (last_close > ma5_vals)
     price_above_ma20 = ma20_ok & (last_close >= ma20_vals)
 
     # MACD (vectorized across columns with >= 35 valid bars)
@@ -468,6 +469,7 @@ def compute_matrix_daily_features(
         "ma20": [float(v) if ok else None for v, ok in zip(ma20_vals, ma20_ok)],
         "ma60": [float(v) if ok else None for v, ok in zip(ma60_vals, ma60_ok)],
         "ma_bullish": ma_bullish.tolist(),
+        "price_above_ma5": price_above_ma5.tolist(),
         "price_above_ma20": price_above_ma20.tolist(),
         "macd_status": macd_status.tolist(),
         "rsi_status": rsi_status.tolist(),

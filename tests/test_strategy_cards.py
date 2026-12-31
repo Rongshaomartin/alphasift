@@ -101,7 +101,7 @@ def test_build_strategy_cards_joins_catalog_readiness_and_history(tmp_path):
     assert dual_low["performance"]["evaluation_count"] == 1
     assert dual_low["performance"]["average_return_pct"] == 5.0
     assert dual_low["performance"]["outcome"] == "strong"
-    assert dual_low["data"]["requirements"] == ["snapshot"]
+    assert dual_low["data"]["requirements"] == ["snapshot", "daily_k"]
     assert dual_low["scoring"]["top_factors"][0] == {"name": "value", "weight": 0.34}
     assert (
         "Run `alphasift doctor data-sources --strategy dual_low --explain`."

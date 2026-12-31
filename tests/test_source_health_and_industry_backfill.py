@@ -180,7 +180,12 @@ def test_screen_reports_failed_backfill_as_degradation(monkeypatch, tmp_path):
         "alphasift.pipeline.fetch_snapshot_with_fallback", lambda sources, **kwargs: _snapshot_rows()
     )
 
-    result = screen("dual_low", use_llm=False, config=_screen_config(tmp_path))
+    result = screen(
+        "dual_low",
+        use_llm=False,
+        strategy_overrides={"hard_filters": {"require_price_above_ma5": False}},
+        config=_screen_config(tmp_path),
+    )
 
     assert any("Industry auto-backfill: eastmoney industry provider failed" in item for item in result.degradation)
     assert any("Portfolio diversity skipped" in item for item in result.degradation)
@@ -194,6 +199,7 @@ def test_screen_reports_skipped_diversity_when_backfill_disabled(monkeypatch, tm
     result = screen(
         "dual_low",
         use_llm=False,
+        strategy_overrides={"hard_filters": {"require_price_above_ma5": False}},
         config=_screen_config(tmp_path, industry_auto_backfill=False),
     )
 
@@ -355,6 +361,7 @@ def test_pipeline_scrubs_na_industry_status_flags_and_bool_params(monkeypatch, t
         snapshot_df=snap,
         deep_analysis="false",  # type: ignore[arg-type]
         daily_enrich="false",  # type: ignore[arg-type]
+        strategy_overrides={"hard_filters": {"require_price_above_ma5": False}},
         post_analysis_max_picks=True,  # type: ignore[arg-type]
         post_analyzers=["scorecard"],
         config=_screen_config(tmp_path),

@@ -193,9 +193,10 @@ def test_cli_strategies_compare_json_shows_parameter_diffs(monkeypatch, capsys):
     payload = json.loads(capsys.readouterr().out)
     assert payload["base"]["name"] == "dual_low"
     assert payload["target"]["name"] == "low_volatility_quality"
-    assert "daily_k" in payload["differences"]["data_requirements"]["added"]
+    assert "daily_k" in payload["differences"]["data_requirements"]["shared"]
+    assert "industry_context" in payload["differences"]["data_requirements"]["added"]
     assert "volatility_20d_pct" in payload["differences"]["required_daily_fields"]["added"]
-    assert "daily_feature_requirement_changed" in payload["summary"]["compatibility_notes"]
+    assert "daily_feature_requirement_changed" not in payload["summary"]["compatibility_notes"]
 
 
 def test_cli_strategies_compare_explain_shows_changed_sections(monkeypatch, capsys):

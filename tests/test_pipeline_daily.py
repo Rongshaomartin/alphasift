@@ -7,6 +7,13 @@ from alphasift.pipeline import _daily_source_health_notes, _sort_screened_candid
 from alphasift.strategy import ScreeningConfig
 
 
+def _mock_ma5_enrichment(frame, **kwargs):
+    enriched = frame.copy()
+    enriched["price_above_ma5"] = True
+    enriched.attrs["daily_success_count"] = len(enriched)
+    return enriched
+
+
 def test_pipeline_enriches_daily_features_for_daily_strategy(monkeypatch):
     df = pd.DataFrame(
         [
@@ -480,7 +487,8 @@ def test_pipeline_reuses_valid_snapshot_df_and_falls_back_when_incomplete(monkey
         )
 
 
-def test_screen_populates_topic_alignment_and_portfolio_exposure(tmp_path):
+def test_screen_populates_topic_alignment_and_portfolio_exposure(tmp_path, monkeypatch):
+    monkeypatch.setattr("alphasift.pipeline.enrich_daily_features", _mock_ma5_enrichment)
     snapshot = pd.DataFrame([
         {
             "code": "601997",
@@ -542,7 +550,8 @@ def test_screen_populates_topic_alignment_and_portfolio_exposure(tmp_path):
     assert len(res.replacement_candidates) <= 1
 
 
-def test_screen_and_sort_scrub_nan_weights_missing_names_and_bad_limits(tmp_path):
+def test_screen_and_sort_scrub_nan_weights_missing_names_and_bad_limits(tmp_path, monkeypatch):
+    monkeypatch.setattr("alphasift.pipeline.enrich_daily_features", _mock_ma5_enrichment)
     df = pd.DataFrame([
         {"code": "600000", "screen_score": 80, "factor_value_score": 70, "factor_stability_score": 80},
         {"code": "000001", "screen_score": 80, "factor_value_score": 70, "factor_stability_score": 90},

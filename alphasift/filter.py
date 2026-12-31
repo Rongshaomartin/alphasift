@@ -392,6 +392,7 @@ def requires_daily_features(filters: HardFilterConfig) -> bool:
         filters.change_60d_min is not None,
         filters.change_60d_max is not None,
         filters.require_ma_bullish,
+        filters.require_price_above_ma5,
         filters.require_price_above_ma20,
         filters.signal_score_min is not None,
         bool(filters.macd_status_whitelist),

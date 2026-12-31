@@ -240,13 +240,13 @@ def test_compare_strategies_reports_style_data_and_weight_diffs():
     assert payload["base"]["name"] == "dual_low"
     assert payload["target"]["name"] == "low_volatility_quality"
     differences = payload["differences"]
-    assert "daily_k" in differences["data_requirements"]["added"]
+    assert "daily_k" in differences["data_requirements"]["shared"]
     assert "industry_context" in differences["data_requirements"]["added"]
     assert "volatility_20d_pct" in differences["required_daily_fields"]["added"]
     assert differences["style"]["changed"]["holding_period"]["base"] == "watchlist"
     assert differences["style"]["changed"]["holding_period"]["target"] == "swing"
     assert differences["factor_weights"]["changed"]["stability"]["delta"] == pytest.approx(0.10)
-    assert "daily_feature_requirement_changed" in payload["summary"]["compatibility_notes"]
+    assert "daily_feature_requirement_changed" not in payload["summary"]["compatibility_notes"]
 
 
 def test_load_all_strategies_allows_repo_local_custom_strategy(tmp_path):
